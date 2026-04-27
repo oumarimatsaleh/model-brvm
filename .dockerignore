@@ -1,0 +1,31 @@
+# Notebooks et scripts d'entraînement (pas nécessaires dans l'image)
+*.ipynb
+run_brvm*.py
+dashboard_brvm.py
+export_brvm.py
+dataset-gen*.py
+
+# Données CSV (montées en volume)
+*.csv
+
+# Anciens modèles séparés (remplacés par les bundles)
+xgb_reg_*.joblib
+xgb_clf_*.joblib
+prophet_*.joblib
+
+# Dossiers inutiles
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+.git/
+.gitignore
+exports/
+*.log
+
+# Fichiers sensibles
+.env
+*.env.local
+
+# Documentation
+*.md

@@ -1,0 +1,58 @@
+version: "3.9"
+
+# ============================================================
+#  BRVM ML API — Pour l'équipe SGI
+# ============================================================
+#  Usage :
+#    1. Placer ce fichier + .env.prod dans un dossier
+#    2. Modifier le port dans .env.prod si besoin (API_PORT=5010)
+#    3. Lancer : docker-compose --env-file .env.prod -f docker-compose.prod.yml up -d
+#    4. API disponible sur http://localhost:{API_PORT}/docs
+#
+#  Mises à jour automatiques :
+#    - Watchtower surveille Docker Hub toutes les heures
+#    - Quand l'équipe ML pousse une nouvelle image → redémarrage automatique
+#    - Le dev ne fait rien
+# ============================================================
+
+services:
+  brvm-api:
+    image: listconteneur/brvm-ml-api:latest
+    container_name: brvm-ml-api
+
+    ports:
+      - "${API_PORT:-5010}:${API_PORT:-5010}"
+
+    env_file:
+      - .env.prod
+
+    restart: unless-stopped
+
+    healthcheck:
+      test: ["CMD-SHELL", "python -c \"import urllib.request, os; urllib.request.urlopen('http://localhost:' + os.environ.get('API_PORT','5010') + '/')\""]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 20s
+
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+
+  # ── Mise à jour automatique des images ──────────────────────
+  # Surveille Docker Hub et redémarre brvm-api dès qu'une
+  # nouvelle image est disponible. Le dev n'intervient jamais.
+  watchtower:
+    image: containrrr/watchtower
+    container_name: brvm-watchtower
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+    command: --interval 3600 --cleanup brvm-ml-api
+    restart: unless-stopped
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "5m"
+        max-file: "2"

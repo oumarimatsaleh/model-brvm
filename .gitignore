@@ -1,0 +1,56 @@
+# Données et modèles
+data/
+models/
+exports/
+logs/
+
+# Variables d'environnement (clés API, mots de passe)
+.env
+.env.*
+*.key
+*.secret
+
+# Python
+__pycache__/
+*.py[cod]
+*.pyo
+*.pyd
+.Python
+*.egg-info/
+dist/
+build/
+.venv/
+venv/
+env/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Fichiers binaires ML
+*.pkl
+*.pickle
+*.h5
+*.hdf5
+*.joblib
+*.onnx
+*.pt
+*.pth
+
+# Fichiers de données
+*.csv
+*.xlsx
+*.xls
+*.json.bak
+
+# Claude Code
+.claude/
+
+# OS
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# IDE
+.vscode/
+.idea/
+*.swp
